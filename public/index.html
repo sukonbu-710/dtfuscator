@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<title>DTFUSCATOR | Free Lua &amp; Luau Obfuscator</title>
+<meta name="description" content="Free Lua obfuscator for Luau (Roblox), Lua 5.4, Lua 5.1, LuaJIT and FiveM. DTFUSCATOR (DT // FUSCATOR) protects your scripts with VM virtualization, encrypted constants and anti-tamper. Luau one-off output is server-assisted: it fetches a key share at runtime, so the file alone cannot be decrypted; your source is never sent at runtime or stored. Free account required.">
+<link rel="canonical" href="https://obfuscator.jp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DTFUSCATOR">
+<meta property="og:title" content="DTFUSCATOR | Free Lua &amp; Luau Obfuscator">
+<meta property="og:description" content="Free Lua obfuscator for Luau (Roblox), Lua 5.4, Lua 5.1, LuaJIT and FiveM. VM virtualization, encrypted constants and anti-tamper. Luau one-off output fetches a key share from our server at runtime, so the file alone cannot be decrypted.">
+<meta property="og:url" content="https://obfuscator.jp/">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta property="og:image" content="https://obfuscator.jp/assets/bg.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DTFUSCATOR | Free Lua &amp; Luau Obfuscator">
+<meta name="twitter:description" content="Free Lua obfuscator for Luau (Roblox), Lua 5.4, Lua 5.1, LuaJIT and FiveM. VM virtualization, encrypted constants and anti-tamper. Luau one-off output fetches a key share from our server at runtime, so the file alone cannot be decrypted.">
+<meta name="twitter:image" content="https://obfuscator.jp/assets/bg.jpg">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DTFUSCATOR",
+  "alternateName": ["DT // FUSCATOR", "DT FUSCATOR"],
+  "sameAs": ["https://discord.gg/dt-plaza"],
+  "publisher": { "@type": "Organization", "name": "DTFUSCATOR", "alternateName": "DT // FUSCATOR", "url": "https://obfuscator.jp/", "sameAs": ["https://discord.gg/dt-plaza"] },
+  "url": "https://obfuscator.jp/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free Lua obfuscator for Luau (Roblox), Lua 5.4, Lua 5.1, LuaJIT and FiveM, with VM virtualization, string encryption, control-flow scrambling and an anti-tamper layer for Luau.",
+  "featureList": "Lua and Luau obfuscation, VM protection (Maximum preset), string/constant encryption with lazy decryption, control-flow scrambling, AntiTamper for Luau (Roblox), loader scripts with license keys, HWID binding, server-assisted key delivery for Luau one-off output, always-on AntiAI"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DTFUSCATOR",
+  "alternateName": ["DT // FUSCATOR", "DT FUSCATOR"],
+  "url": "https://obfuscator.jp/",
+  "inLanguage": ["en", "ja"]
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is DT // FUSCATOR free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Obfuscation is free, and A free account is required (Discord or Email; Google and Apple when enabled). Accounts can obfuscate 20 times per 10 minutes with no daily cap, and unlock loader scripts and license keys." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Lua versions are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Luau (LuaU) for Roblox, Lua 5.4, Lua 5.1, LuaJIT, and FiveM (fxLua). Luau gets the full feature set; the other targets produce standalone protected files." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include AntiTamper?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AntiTamper is included in Luau (Roblox) output in both presets (Maximum and Performance), on by default, and can be turned off in the tool options. The other targets do not include AntiTamper or the loader/key system, because those are built for the Roblox environment. VM virtualization is Maximum-only; Performance has no VM." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my source code stored on the server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "One-off obfuscation is processed in memory and your source is not stored. At runtime, a Luau file sends only environment signals (file ID, token, HWID, Roblox user ID/name, JobId and PlaceId) to fetch its key share \u2014 never your source. Loaders store only the obfuscated payload by default; source is kept only for scripts where you opted in to source storage, and turning it off deletes it immediately." }
+    },
+    {
+      "@type": "Question",
+      "name": "If it is free, are you taking my source code?",
+      "acceptedAnswer": { "@type": "Answer", "text": "One-off obfuscation is processed in memory and your source is not stored; at runtime a Luau file sends only environment signals to fetch its key share, never your source. Loaders store only the obfuscated payload by default; source is kept only for scripts where you opted in to source storage, and turning it off deletes it immediately." }
+    }
+  ]
+}
+</script>
+<style>.hidden,[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f8fc;color:#16233c;line-height:1.55}img,svg{max-width:100%}textarea,input,select{max-width:100%;box-sizing:border-box}
+</style>
+<script>(function(){function has(el){return el&&el.classList&&el.classList.contains("hidden")}function scan(root){if(!root||root.nodeType!==1)return;if(has(root))root.hidden=true;var els=root.querySelectorAll?root.querySelectorAll(".hidden"):[];for(var i=0;i<els.length;i++)els[i].hidden=true}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="attributes"){var was=(" "+(m.oldValue||"")+" ").indexOf(" hidden ")>=0;if(has(m.target))m.target.hidden=true;else if(was)m.target.hidden=false}for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j])}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],attributeOldValue:true})})();
+</script>
+<link rel="stylesheet" href="/style.css?v=26">
+</head>
+<body>
+<div class="hud-field" aria-hidden="true"></div>
+<div class="shell">
+  <aside class="rail" aria-label="Navigation">
+    <a class="rail-brand" href="/" aria-label="DTFUSCATOR"><span class="orb" aria-hidden="true"><img src="/assets/logo.svg" alt="" width="30" height="30"></span><span class="rail-word">DT <i>//</i> FUSCATOR<small>OBFUSCATOR.JP</small></span></a>
+    <span class="vline" aria-hidden="true"></span>
+    <nav>
+      <a href="/tool" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg><span data-i18n="navTool">Tool</span></a>
+      <a href="/library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17.5 5.2l3.7 1-4.1 15.4-3.7-1z"/></svg><span data-i18n="navLibrary">Library</span></a>
+      <a href="/platforms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="navPlatforms">Platforms</span></a>
+      <a href="/pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 7.5c0-1.4 2.2-2.5 5-2.5s5 1.1 5 2.5-2 2.2-5 2.7-5 1.3-5 2.8 2.2 2.5 5 2.5 5-1.1 5-2.5"/></svg><span data-i18n="navPricing">Pricing</span></a>
+      <a href="/trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 7.7-7 9.2-4-1.5-7-4.6-7-9.2V5.6L12 3z"/><path d="M9 11.6l2.2 2.2L15.4 9.6"/></svg><span data-i18n="navTrust">Trust &amp; privacy</span></a>
+      <a href="/how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="navHow">How it works</span></a>
+      <a href="https://discord.gg/yCwmn4y9tE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4-7.5M21 4v5h-5"/></svg><span data-i18n="navSupport">Support</span></a>
+    </nav>
+    <div class="rail-plan" aria-hidden="true"><span class="rail-plan-name">FREE</span><span class="rail-plan-sub" data-i18n="heroFreeSub">FREE ACCOUNT</span><span class="rail-plan-five">5 TARGETS</span></div>
+    <span class="sp"></span>
+    <span class="coord" aria-hidden="true">35.68 N — 139.69 E · TOKYO</span>
+    <span class="sp"></span>
+    <div class="lang-wrap">
+      <button type="button" id="langBtnRail" class="lang-btn lang-open" aria-haspopup="listbox" aria-expanded="false">EN ▾</button>
+      <div class="lang-menu hidden" id="langMenuRail" role="listbox" aria-label="Language" hidden></div>
+    </div>
+  </aside>
+  <div class="content">
+<header class="topbar strip">
+  <button type="button" id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span><span></span></button>
+  <div id="mobileDrawer" class="mobile-drawer hidden" hidden>
+    <nav aria-label="Menu">
+      <a href="/tool" data-i18n="navTool">Tool</a>
+      <a href="/library" data-i18n="navLibrary">Library</a>
+      <a href="/platforms" data-i18n="navPlatforms">Platforms</a>
+      <a href="/pricing" data-i18n="navPricing">Pricing</a>
+      <a href="/trust" data-i18n="navTrust">Trust &amp; privacy</a>
+      <a href="/how" data-i18n="navHow">How it works</a>
+      <a href="https://discord.gg/yCwmn4y9tE" target="_blank" rel="noopener" data-i18n="navSupport">Support</a>
+    </nav>
+  </div>
+  <a class="brand" href="/" aria-label="DTFUSCATOR">
+    <span class="logo" aria-hidden="true"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>
+    <span class="wordmark brand-text">DT <i>//</i> FUSCATOR<small>OBFUSCATOR.JP</small></span>
+  </a>
+  <nav class="topnav" aria-label="Sections"><a href="/tool" data-i18n="navTool">Tool</a><a href="/trust" data-i18n="navTrust">Trust &amp; privacy</a><a href="/how" data-i18n="navHow">How it works</a><a href="/platforms" data-i18n="navPlatforms">Platforms</a><a href="/pricing" data-i18n="navPricing">Pricing</a><a href="/library" data-i18n="navLibrary">Library</a></nav>
+  <div class="header-right right">
+    <div class="lang-wrap">
+      <button type="button" id="langBtn" class="lang-btn lang-open" aria-haspopup="listbox" aria-expanded="false">🌐 EN ▾</button>
+      <div class="lang-menu hidden" id="langMenu" role="listbox" aria-label="Language" hidden></div>
+    </div>
+    <div id="authArea" class="auth-area">
+      <span class="muted" data-i18n="loading">Loading…</span>
+    </div>
+  </div>
+</header>
+
+<div id="setupBanner" class="banner hidden" data-i18n="setupBanner" hidden>Discord sign-in is not configured. Set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET in the server's .env (see README.md). For local testing, ALLOW_DEMO_LOGIN=true enables demo sign-in.</div>
+<div id="loginBanner" class="banner hidden" data-i18n="loginBannerBody" hidden>A free account is required to obfuscate. Sign in with Discord or Email (Google and Apple appear here when enabled) using the buttons at the top right.</div>
+<div id="emailVerifyBanner" class="banner hidden" hidden></div>
+<div id="turnstilePanel" class="banner turnstile-panel hidden" hidden>
+  <strong data-i18n="turnstileTitle">One last check</strong>
+  <p data-i18n="turnstileNote">Complete the Cloudflare Turnstile check to finish creating your account. It helps keep free accounts fair without asking for your source code or payment.</p>
+  <div id="turnstileWidget"></div>
+  <div class="turnstile-actions">
+    <button id="turnstileCompleteBtn" class="btn primary" type="button" data-i18n="turnstileCompleteBtn">Complete sign-in</button>
+    <span id="turnstileStatus" class="status"></span>
+  </div>
+</div>
+
+<main>
+  <section class="intro hero" id="top">
+    <div class="hero-copy">
+      <h1 data-i18n="headline">The #1 Japanese Lua Obfuscator</h1>
+      <p class="lead intro-text" data-i18n="intro">A Lua / Luau obfuscator from Japan. Maximum preset compiles your code to a custom VM bytecode with encrypted, lazily-decrypted constants. Luau one-off output is server-assisted: at runtime it contacts our server to fetch a key share, so the file alone cannot be decrypted — your source itself is never sent at runtime or stored. Issue keys and distribute loaders, all from this one site.</p>
+      <div class="hero-cta">
+        <button id="heroPrimaryCta" class="btn primary hero-btn" type="button" data-i18n="heroCtaAccount">Create a free account</button>
+        <button id="heroSampleCta" class="btn hero-btn" type="button" data-i18n="heroCtaSample">Try the sample code</button>
+      </div>
+      <p class="hero-trust"><span data-i18n="heroTrustLine">Free forever · No card · Your one-off source is not stored</span> — <a href="/trust" data-i18n="navTrust">Trust &amp; privacy</a></p>
+      <ol class="flow" id="flowSteps">
+        <li data-flow="1"><strong data-i18n="flow1T">1. Create a free account</strong><span data-i18n="flow1D">Sign in with Discord or Email. No card, no paid tier.</span></li>
+        <li data-flow="2"><strong data-i18n="flow2T">2. Paste your code</strong><span data-i18n="flow2D">Or load the sample to see how it works first.</span></li>
+        <li data-flow="3"><strong data-i18n="flow3T">3. Obfuscate and copy</strong><span data-i18n="flow3D">Copy or download the protected output. Luau files fetch a key share from our server when they run.</span></li>
+      </ol>
+      <div class="hero-meta" aria-hidden="true">
+        <span>VM VIRTUALIZATION</span><span>ANTITAMPER</span><span>SERVER-ASSISTED KEY</span><span>LOADERS</span>
+      </div>
+    </div>
+    <div class="dial-wrap" aria-hidden="true">
+      <div class="dial">
+        <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+        <div class="dial-core">
+          <span class="free">FREE</span>
+          <span class="sub" data-i18n="heroFreeSub">FREE ACCOUNT</span>
+          <span class="five">5 TARGETS</span>
+        </div>
+      </div>
+      <aside class="readout">
+        <h2 data-i18n="seoFeaturesTitle">Features</h2>
+        <div class="stat"><div class="row"><span>VM</span><span>ONLINE</span></div><div class="track"><i style="width:100%;background:var(--mint)"></i></div></div>
+        <div class="stat"><div class="row"><span>ANTITAMPER</span><span>DEFAULT ON</span></div><div class="track"><i style="width:100%;background:var(--peri)"></i></div></div>
+        <div class="stat"><div class="row"><span>TARGETS</span><span>5</span></div><div class="track"><i style="width:72%;background:var(--peach)"></i></div></div>
+        <div class="stat" style="margin-bottom:0"><div class="row"><span>PRICE</span><span>FREE</span></div><div class="track"><i style="width:100%;background:var(--pink)"></i></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel login-gate" id="loginGate" hidden>
+    <div class="panel-head p-head"><h2 data-i18n="loginGateTitle">Sign in to use the tool</h2></div>
+    <p class="muted" data-i18n="loginGateBody">The editor, obfuscate button and loader tools are available after signing in with a free account. Use the sign-in buttons at the top right.</p>
+  </section>
+
+  <section class="panel console" id="tool">
+    <div class="tool-tabs" role="tablist" aria-label="Obfuscate">
+      <button id="tabYourCode" class="tool-tab active" type="button" role="tab" aria-selected="true" data-i18n="tabYourCode">Your code</button>
+      <button id="tabSample" class="tool-tab hidden" type="button" role="tab" aria-selected="false" data-i18n="tabSample" hidden>Sample</button>
+    </div>
+    <div id="samplePanel" class="sample-panel hidden" hidden>
+      <p class="muted" data-i18n="sampleNote">This fixed sample can be obfuscated without an account, right here. Obfuscating your own code needs a free account.</p>
+      <pre id="sampleCode" class="editor code sample-code" aria-label="Sample code"></pre>
+      <div class="main-actions">
+        <button id="sampleObfuscateBtn" class="btn primary obfuscate" type="button" data-i18n="sampleObfuscateBtn">Obfuscate the sample</button>
+        <span id="sampleStatus" class="status" role="status"></span>
+      </div>
+      <textarea id="sampleOutput" class="editor code output-code hidden" spellcheck="false" readonly data-i18n-ph="outputPlaceholder" placeholder="The result will appear here." hidden></textarea>
+      <div class="actions sample-actions hidden" id="sampleActions" hidden>
+        <button id="sampleCopyBtn" class="btn chip-btn" type="button" data-i18n="copy">Copy</button>
+        <button id="sampleDownloadBtn" class="text-btn chip-btn" type="button" data-i18n="downloadTxt">Download obfuscated.txt</button>
+      </div>
+    </div>
+    <div class="workspace">
+    <div class="ws-main">
+    <div class="panel-head p-head" data-own-tab>
+      <span class="idx" aria-hidden="true">01</span>
+      <h2 data-i18n="inputLabel">Input code (Lua / Luau)</h2>
+      <span class="spacer"></span>
+      <div class="actions">
+        <button id="sampleBtn" class="text-btn chip-btn" type="button" data-i18n="loadSample">Load sample</button>
+        <label class="text-btn chip-btn file-label">
+          <span data-i18n="openFile">Open file</span>
+          <input id="fileInput" type="file" accept=".lua,.txt" hidden>
+        </label>
+        <button id="clearBtn" class="text-btn chip-btn" type="button" data-i18n="clear">Clear</button>
+      </div>
+    </div>
+    <div class="editor editor-shell" data-own-tab>
+      <div class="gutter" id="inputGutter" aria-hidden="true">1</div>
+      <textarea id="inputCode" class="editor code" spellcheck="false"></textarea>
+    </div>
+    <div class="large-bar hidden" id="largeInputBar" data-own-tab hidden>
+      <span id="largeInputText"></span>
+      <button id="editAnywayBtn" class="text-btn chip-btn" type="button" data-i18n="editAnyway">Edit full code</button>
+    </div>
+    <div class="stats" id="inputStats" data-own-tab></div>
+
+    <p class="muted" id="sizeLimitNote" data-own-tab></p>
+    <p class="muted hidden guest-note" id="guestHint" data-own-tab data-i18n="guestHint">Sign in with a free account to obfuscate, save scripts, and manage keys.</p>
+
+  <section class="panel output" id="outputPanel">
+    <div class="panel-head p-head">
+      <span class="idx" aria-hidden="true">03</span>
+      <h2 data-i18n="outputTitle">Output</h2>
+      <span class="spacer"></span>
+      <div class="actions">
+        <span id="outputStatus" class="status" role="status"></span>
+        <button id="copyBtn" class="btn chip-btn" type="button" data-i18n="copy" disabled>Copy</button>
+        <button id="downloadBtn" class="text-btn chip-btn" type="button" data-i18n="downloadTxt" disabled>Download obfuscated.txt</button>
+      </div>
+    </div>
+    <textarea id="outputCode" class="editor code output-code" spellcheck="false" readonly data-i18n-ph="outputPlaceholder" placeholder="The result will appear here."></textarea>
+    <div class="stats" id="outputStats"></div>
+    <p class="muted" id="fileKeyInfo"></p>
+  </section>
+    </div>
+    <div class="deck ws-side" data-own-tab>
+      <div class="cell target-cell">
+      <label class="field target-field">
+        <span class="lbl"><span data-i18n="targetLabel">Target language</span> — 02</span>
+        <select id="targetSelect" class="native-sync" aria-hidden="true" tabindex="-1">
+          <option value="luau" selected>Luau (LuaU) for Roblox</option>
+          <option value="lua54">Lua 5.4</option>
+          <option value="lua51">Lua 5.1</option>
+          <option value="luajit">LuaJIT</option>
+          <option value="fxlua">FiveM (FxLua, Lua 5.3-based)</option>
+        </select>
+      </label>
+        <div class="targets" role="radiogroup" aria-label="Target language">
+          <button class="target" type="button" role="radio" aria-checked="true" data-target="luau"><span class="node">Luau</span><span><span class="name">Luau (LuaU)</span><span class="sub">for Roblox</span></span><span class="badge">FULL</span></button>
+          <button class="target" type="button" role="radio" aria-checked="false" data-target="lua54"><span class="node">5.4</span><span><span class="name">Lua 5.4</span><span class="sub">Standalone file</span></span></button>
+          <button class="target" type="button" role="radio" aria-checked="false" data-target="lua51"><span class="node">5.1</span><span><span class="name">Lua 5.1</span><span class="sub">Standalone file</span></span></button>
+          <button class="target" type="button" role="radio" aria-checked="false" data-target="luajit"><span class="node">JIT</span><span><span class="name">LuaJIT</span><span class="sub">Standalone file</span></span></button>
+          <button class="target" type="button" role="radio" aria-checked="false" data-target="fivem"><span class="node">fx</span><span><span class="name">FiveM (fxLua)</span><span class="sub">Standalone file</span></span></button>
+        </div>
+        <p class="muted target-note" id="targetNote" hidden data-i18n="targetNote">Luau (Roblox) one-off output connects to our server at runtime to fetch a key share (trying fallback domains if obfuscator.jp is unreachable) and cannot run fully offline. Targets other than Luau produce a standalone offline file: VM virtualization applies in the Maximum preset (the Performance preset has no VM), together with string encryption and control-flow scrambling. AntiTamper and the loader/key system (license keys, HWID binding) are Luau-only and are not included. Code that uses syntax from a different dialect (such as Luau type annotations or string interpolation, or Lua 5.4 bitwise operators) is rejected with an error.</p>
+      </div>
+      <div class="cell action-cell">
+
+    <div class="preset-row">
+      <span class="lbl" data-i18n="presetLabel">Preset</span>
+        <label class="field native-field" hidden>
+          <span data-i18n="presetLabel">Preset</span>
+          <select id="presetSelect" class="native-sync" aria-hidden="true" tabindex="-1">
+            <option value="maximum" selected data-i18n="presetMaximum">Maximum (VM — strongest protection, heavier runtime)</option>
+            <option value="performance" data-i18n="presetPerformance">Performance (no VM — best for per-frame scripts)</option>
+          </select>
+        </label>
+        <div class="seg" role="group" aria-label="Preset" id="presetSeg">
+          <button type="button" aria-pressed="true" data-preset="maximum" data-i18n="presetShortMaximum">Maximum</button>
+          <button type="button" aria-pressed="false" data-preset="performance" data-i18n="presetShortPerformance">Performance</button>
+        </div>
+    </div>
+
+    <details class="advanced adv" id="advancedBox" open>
+      <summary><span data-i18n="advanced">Advanced options</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="advanced-body adv-body">
+        <label class="check native-field" hidden>
+          <input type="checkbox" id="bindHwidCheck">
+          <span data-i18n="bindHwid">HWID binding (only runs in the environment that ran it first)</span>
+        </label>
+        <button class="switch" type="button" role="switch" aria-checked="false" id="hwidSwitch" hidden>
+          <span class="pill" aria-hidden="true"></span>
+          <span data-i18n="bindHwid">HWID binding (only runs in the environment that ran it first)</span>
+        </button>
+
+        <label class="field">
+          <span data-i18n="contextPlaceIdLabel">Context-bound Place ID (blank = off)</span>
+          <input type="number" id="contextPlaceId" min="1" step="1" data-i18n-ph="contextPlaceIdPh" placeholder="Blank = off">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="antiTamperCheck" checked>
+          <span data-i18n="antiTamperLabel">AntiTamper (runtime environment checks)</span>
+        </label>
+        <p class="muted" data-i18n="antiTamperNote">On by default. Turning it off makes the output much smaller, but removes the runtime environment checks, so protection is weaker. Luau only; non-Luau targets never include AntiTamper.</p>
+        <label class="check">
+          <input type="checkbox" id="offlineCheck">
+          <span data-i18n="offlineLabel">Offline output (runs without network; weaker protection)</span>
+        </label>
+        <p class="muted" data-i18n="offlineNote">Off by default. The default online output fetches its decryption key material from our servers in segments at runtime, so the file alone does not contain everything needed to decode it. Offline output runs with no network connection, but all key material is inside the file, so it is easier to analyze and decode. Loader scripts are online by nature and cannot be made offline.</p>
+        <label class="check">
+          <input type="checkbox" id="antiAiCheck" checked disabled aria-disabled="true">
+          <span data-i18n="antiAiLabel">AntiAI (AI deobfuscation deterrent, always on)</span>
+        </label>
+        <p class="muted" data-i18n="antiAiNote">Always on — cannot be turned off. Protection notices and canaries are embedded in multiple layers, together with decoys, so an AI or automated deobfuscator encounters them at several points while lifting the code; they ask it to stop and report the refusal. It is invisible during normal execution and cannot force a non-compliant tool to stop. Loader scripts always include AntiAI.</p>
+        <p class="muted" data-i18n="contextPlaceIdNote">Optional and off by default. When set, the output only decrypts in that exact PlaceId; any other place (or an unavailable PlaceId) fails to run. Maximum preset is forced.</p>
+        <p class="muted" data-i18n="presetNote">The Performance preset skips VM virtualization and protects with lazy string encryption, control-flow scrambling and flattening, numeric-constant splitting, and renaming — a good fit for scripts that run every frame, but weaker than Maximum because it has no VM protection. For Luau output, AntiTamper is on by default in both presets and can be turned off above; non-Luau targets do not include AntiTamper. Luau one-off output in either preset fetches key shares from our server in segments, in order, at runtime by default, so the file alone cannot be decrypted (unless offline output is selected). Loader scripts can use either preset and are delivered only after a key/HWID check on every run: Maximum delivers an encrypted VM bytecode package, and Performance also uses the key-share scheme rather than shipping directly inspectable code — still weaker than Maximum because it has no VM. A context-bound PlaceId forces Maximum.</p>
+      </div>
+    </details>
+
+    <div class="main-actions">
+      <button id="obfuscateBtn" class="btn primary obfuscate" type="button" data-i18n="obfuscateBtn">Obfuscate</button>
+      <button id="validateBtn" class="text-btn" type="button" data-i18n="checkSyntax">Check syntax</button>
+      <span id="statusMsg" class="status" role="status"></span>
+    </div>
+    <div class="progress" id="obfuscateProgress" aria-hidden="true"><i id="obfuscateProgressBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="library block" id="library">
+    <div class="sec-head"><span class="idx" aria-hidden="true">04</span><h2 class="section-title" data-i18n="libraryTitle">Library</h2><span class="rule" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></div>
+    <div class="lib-grid">
+
+    <section class="panel lib" id="myFilesPanel">
+      <div class="panel-head p-head">
+        <h2 data-i18n="filesTitle">One-off files</h2>
+        <div class="actions">
+          <button id="reloadFilesBtn" class="text-btn chip-btn" type="button" data-i18n="refresh">Reload</button>
+        </div>
+      </div>
+      <p class="muted" data-i18n="filesNote">Files you created with the Obfuscate button. Revoking a key stops the server from issuing that file's key share, so it can never run again (files created through the Bot API appear here too).</p>
+      <p class="warn needs-login hidden" data-i18n="filesNeedsLogin" hidden>Sign-in is required to list and revoke one-off files. Use the sign-in buttons at the top right.</p>
+      <div id="fileList" class="script-list"></div>
+    </section>
+
+    <section class="panel lib" id="myScriptsPanel">
+      <span class="anchor" id="account"></span>
+      <div class="panel-head p-head">
+        <h2 data-i18n="scriptsTitle">My scripts (for loaders)</h2>
+      </div>
+      <p class="warn" data-i18n="scriptsStorageNote">Loader scripts store only the obfuscated payload by default. The source is kept only if you turn on source storage for that script (opt-in, for automatic updates and editing without re-entering); turning it off deletes the stored source immediately. One-off obfuscation never stores your source; for Luau one-off files only the minimum data needed to derive the key share is kept, and the key itself is derived from a server secret rather than stored.</p>
+      <p class="warn needs-login hidden" data-i18n="scriptsNeedsLogin" hidden>Sign-in is required to save scripts and manage keys. Use "Sign in with Discord" at the top right.</p>
+      <div class="controls">
+        <label class="field grow">
+          <span data-i18n="scriptNameLabel">Script name</span>
+          <input type="text" id="newScriptName" data-i18n-ph="scriptNamePh" placeholder="e.g. My Script" maxlength="100">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="newScriptKeyless">
+          <span data-i18n="keylessCheckLabel">Make it keyless — anyone can get the loader without a key</span>
+        </label>
+        <label class="field">
+          <span data-i18n="placeIdLabel">Allowed Place ID (blank = no restriction)</span>
+          <input type="number" id="newScriptPlaceId" min="1" step="1" data-i18n-ph="placeIdPh" placeholder="Blank = no restriction">
+        </label>
+        <label class="field">
+          <span data-i18n="contextPlaceIdLabel">Context-bound Place ID (blank = off)</span>
+          <input type="number" id="newScriptContextPlaceId" min="1" step="1" data-i18n-ph="contextPlaceIdPh" placeholder="Blank = off">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="newScriptStoreSource">
+          <span data-i18n="storeSourceLabel">Store the source code on the server (opt-in)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="newScriptAntiTamper" checked>
+          <span data-i18n="antiTamperLabel">AntiTamper (runtime environment checks)</span>
+        </label>
+        <label class="field">
+          <span data-i18n="presetLabel">Preset</span>
+          <select id="newScriptPreset">
+            <option value="maximum" selected data-i18n="presetMaximum">Maximum (VM — strongest protection, heavier runtime)</option>
+            <option value="performance" data-i18n="presetPerformance">Performance (no VM — best for per-frame scripts)</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" data-i18n="presetNote">The Performance preset skips VM virtualization and protects with lazy string encryption, control-flow scrambling and flattening, numeric-constant splitting, and renaming — a good fit for scripts that run every frame, but weaker than Maximum because it has no VM protection. For Luau output, AntiTamper is on by default in both presets and can be turned off above; non-Luau targets do not include AntiTamper. Luau one-off output in either preset fetches key shares from our server in segments, in order, at runtime by default, so the file alone cannot be decrypted (unless offline output is selected). Loader scripts can use either preset and are delivered only after a key/HWID check on every run: Maximum delivers an encrypted VM bytecode package, and Performance also uses the key-share scheme rather than shipping directly inspectable code — still weaker than Maximum because it has no VM. A context-bound PlaceId forces Maximum.</p>
+      <textarea id="newScriptCode" class="editor short" spellcheck="false" data-i18n-ph="newScriptCodePh" placeholder="Paste the Lua code to distribute via the loader"></textarea>
+      <div class="large-bar hidden" id="newLargeBar" hidden>
+        <span id="newLargeText"></span>
+        <button id="newEditAnywayBtn" class="text-btn chip-btn" type="button" data-i18n="editAnyway">Edit full code</button>
+        <button id="newLargeClearBtn" class="text-btn chip-btn" type="button" data-i18n="clear">Clear</button>
+      </div>
+      <div class="main-actions">
+        <button id="createScriptBtn" class="btn" type="button" data-i18n="createScriptBtn">Create script</button>
+        <span id="scriptStatus" class="status"></span>
+      </div>
+      <h3 data-i18n="scriptsListTitle">Your scripts</h3>
+      <div id="scriptList" class="script-list"></div>
+    </section>
+
+    <section class="panel lib" id="apiKeysPanel">
+      <div class="panel-head p-head">
+        <h2 data-i18n="apiKeysTitle">API keys</h2>
+      </div>
+      <p class="muted" data-i18n="apiKeysNote">Use an API key to call POST /api/v1/obfuscate with an Authorization: Bearer header. The full key is shown only once, at creation.</p>
+      <p class="warn needs-login hidden" data-i18n="apiKeysNeedsLogin" hidden>Sign-in is required to manage API keys.</p>
+      <p class="muted hidden" id="linkedProviders" hidden></p>
+      <div id="linkProviders" class="actions"></div>
+      <div class="controls">
+        <label class="field grow">
+          <span data-i18n="apiKeysTitle">API keys</span>
+          <input type="text" id="newApiKeyName" data-i18n-ph="apiKeyNamePh" placeholder="Label (optional)" maxlength="80">
+        </label>
+      </div>
+      <div class="main-actions">
+        <button id="createApiKeyBtn" class="btn" type="button" data-i18n="apiKeyCreateBtn">Create API key</button>
+        <span id="apiKeyStatus" class="status"></span>
+      </div>
+      <p class="muted hidden" id="apiKeyCreatedNote" hidden></p>
+      <div id="apiKeyList" class="script-list"></div>
+    </section>
+
+    </div>
+    <section class="panel hidden" id="scriptDetailPanel" hidden>
+      <div class="panel-head p-head">
+        <h2 data-i18n="detailTitle">Edit script &amp; manage keys</h2>
+        <div class="actions">
+          <button id="closeDetailBtn" class="text-btn" type="button" data-i18n="closeBtn">Close</button>
+        </div>
+      </div>
+      <p class="muted" id="detailMeta"></p>
+      <div class="controls">
+        <label class="field grow">
+          <span data-i18n="secretLabel">Secret code (run /panel on Discord and enter this code in the modal to post a panel. The modal is only visible to you, so nobody else can see the code. Owner only.)</span>
+          <input type="text" id="detailSecret" readonly>
+        </label>
+        <button id="copySecretBtn" class="btn ghost" type="button" data-i18n="copySecretBtn">Copy secret code</button>
+      </div>
+      <div id="detailSnippetArea" class="hidden" hidden>
+        <label class="field grow">
+          <span data-i18n="loaderKeylessLabel">Distribution loader (keyless — ready to share as-is)</span>
+          <textarea id="detailSnippet" class="editor short" spellcheck="false" readonly></textarea>
+        </label>
+        <div class="actions">
+          <button id="copySnippetBtn" class="btn ghost" type="button" data-i18n="copySnippetBtn">Copy distribution loader</button>
+        </div>
+      </div>
+      <p class="muted hidden" id="detailSnippetNote" data-i18n="loaderKeyedNote" hidden>For keyed scripts, the distribution format is the two-line loader that users get from "Get Script" after redeeming a key (their own key goes into script_key).</p>
+      <div class="controls">
+        <label class="field grow">
+          <span data-i18n="scriptNameLabel">Script name</span>
+          <input type="text" id="editScriptName" maxlength="100">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="editScriptKeyless">
+          <span data-i18n="keylessCheckLabel">Make it keyless — anyone can get the loader without a key</span>
+        </label>
+        <label class="field">
+          <span data-i18n="placeIdLabel">Allowed Place ID (blank = no restriction)</span>
+          <input type="number" id="editScriptPlaceId" min="1" step="1" data-i18n-ph="placeIdPh" placeholder="Blank = no restriction">
+        </label>
+        <label class="field">
+          <span data-i18n="contextPlaceIdLabel">Context-bound Place ID (blank = off)</span>
+          <input type="number" id="editScriptContextPlaceId" min="1" step="1" data-i18n-ph="contextPlaceIdPh" placeholder="Blank = off">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="editScriptStoreSource">
+          <span data-i18n="storeSourceLabel">Store the source code on the server (opt-in)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="editScriptAntiTamper" checked>
+          <span data-i18n="antiTamperLabel">AntiTamper (runtime environment checks)</span>
+        </label>
+        <p class="muted" data-i18n="storeSourceNote">Off by default: only the obfuscated payload is stored. Turn it on to keep the source for automatic updates and editing without re-entering the code; turning it off deletes the stored source immediately. One-off obfuscation never stores source.</p>
+        <p class="muted" data-i18n="antiTamperEditNote">Changing the AntiTamper setting requires re-entering the code unless source storage is on.</p>
+        <label class="field">
+          <span data-i18n="presetLabel">Preset</span>
+          <select id="editScriptPreset">
+            <option value="maximum" data-i18n="presetMaximum">Maximum (VM — strongest protection, heavier runtime)</option>
+            <option value="performance" data-i18n="presetPerformance">Performance (no VM — best for per-frame scripts)</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" data-i18n="presetNote">The Performance preset skips VM virtualization and protects with lazy string encryption, control-flow scrambling and flattening, numeric-constant splitting, and renaming — a good fit for scripts that run every frame, but weaker than Maximum because it has no VM protection. For Luau output, AntiTamper is on by default in both presets and can be turned off above; non-Luau targets do not include AntiTamper. Luau one-off output in either preset fetches key shares from our server in segments, in order, at runtime by default, so the file alone cannot be decrypted (unless offline output is selected). Loader scripts can use either preset and are delivered only after a key/HWID check on every run: Maximum delivers an encrypted VM bytecode package, and Performance also uses the key-share scheme rather than shipping directly inspectable code — still weaker than Maximum because it has no VM. A context-bound PlaceId forces Maximum.</p>
+      <textarea id="editScriptCode" class="editor" spellcheck="false" placeholder="Source code is not stored. Paste the code again to replace the payload. Leave empty to keep the current payload."></textarea>
+      <div class="large-bar hidden" id="editLargeBar" hidden>
+        <span id="editLargeText"></span>
+        <button id="editEditAnywayBtn" class="text-btn chip-btn" type="button" data-i18n="editAnyway">Edit full code</button>
+        <button id="editLargeClearBtn" class="text-btn chip-btn" type="button" data-i18n="clear">Clear</button>
+      </div>
+      <div class="main-actions">
+        <button id="saveScriptBtn" class="btn" type="button" data-i18n="saveScriptBtn">Save &amp; re-obfuscate (version +1)</button>
+        <span id="detailStatus" class="status"></span>
+      </div>
+      <p class="muted" data-i18n="detailSaveNote">Saving keeps the ID and keys valid; loaders already issued will fetch the new content on their next run.</p>
+
+      <h3 data-i18n="keysManageTitle">Key management (owner only)</h3>
+      <div class="controls">
+        <label class="field small">
+          <span data-i18n="keyCountLabel">Count (1-20)</span>
+          <input type="number" id="keyCountInput" min="1" max="20" value="1">
+        </label>
+        <label class="field small">
+          <span data-i18n="keyExpiresLabel">Expiry in days (optional)</span>
+          <input type="number" id="keyExpiresInput" min="1" max="3650" data-i18n-ph="keyExpiresPh" placeholder="No expiry">
+        </label>
+        <button id="createKeysBtn" class="btn" type="button" data-i18n="createKeysBtn">Issue keys</button>
+      </div>
+      <div id="rawKeysArea" class="hidden" hidden>
+        <p class="warn" data-i18n="rawKeysWarn">Issued keys are shown in full only on this screen. Make sure to copy and save them.</p>
+        <textarea id="rawKeysText" class="editor short" spellcheck="false" readonly></textarea>
+        <div class="actions">
+          <button id="copyRawKeysBtn" class="btn ghost" type="button" data-i18n="copyKeysBtn">Copy keys</button>
+          <button id="downloadRawKeysBtn" class="text-btn" type="button" data-i18n="downloadKeysBtn">Save keys as .txt</button>
+        </div>
+      </div>
+      <div id="keyList" class="key-list"></div>
+    </section>
+  </section>
+
+
+  <section class="panel trust" id="trust">
+    <div class="panel-head p-head"><span class="idx" aria-hidden="true">◆</span><h2 data-i18n="trustTitle">Free does not mean your source is the price</h2></div>
+    <p class="muted" data-i18n="trustIntro">A fair question: if it is free, is your script being collected? Here is exactly what happens to your code — stated plainly, including the exceptions.</p>
+    <div class="trust-grid">
+      <div class="trust-card"><h3 data-i18n="trust1T">One-off: processed in memory, not stored</h3><p data-i18n="trust1D">One-off obfuscation runs in server memory and the result is returned to you. Your source is not written to disk or a database, and it is not kept in a result cache. At runtime, a Luau file sends only environment signals (file ID, token, HWID, Roblox user ID/name, JobId and PlaceId) to fetch its key share — never your source.</p></div>
+      <div class="trust-card"><h3 data-i18n="trust2T">Loaders: only the obfuscated payload is stored</h3><p data-i18n="trust2D">Loader scripts store only the obfuscated payload by default. The source is kept only if you turn on source storage for that script (opt-in, for automatic updates and editing without re-entering); turning it off deletes the stored source immediately. One-off obfuscation never stores your source.</p></div>
+      <div class="trust-card"><h3 data-i18n="trust3T">Luau one-off output fetches its key share from our server</h3><p data-i18n="trust3D">Part of the decryption key stays on our server: at runtime the file fetches a key share (trying fallback domains if obfuscator.jp is unreachable), so the file alone cannot be decrypted. Your source is not sent — only environment signals such as the file ID, token, HWID, Roblox user ID/name, JobId and PlaceId. The honest trade-off: it cannot run where no domain can be reached (offline, or HttpGet unavailable). In return, you can revoke it later from the One-off files section; use a loader when you need license keys.</p></div>
+      <div class="trust-card"><h3 data-i18n="trust4T">Why free, then?</h3><p data-i18n="trust4D">Almost every major obfuscator today is paid, with limits. I want to overturn that assumption. The biggest reason I built DT // FUSCATOR is that PolSec — once the pinnacle of free obfuscators — went paid. I want everyone to be able to protect their code for free. That belief is the whole reason. There is no paid tier and no feature locked behind payment; the free account exists for fair rate limits and key management — not to collect code. — SK</p></div>
+      <div class="trust-card"><h3 data-i18n="trustStoredT">What is stored</h3><p data-i18n="trustStoredD">Account identity, aggregate usage counts, the minimum data needed to derive key shares for Luau files (the key itself is derived from a server secret, not stored), the runtime environment signals sent when a key share is fetched, and — for loaders — the obfuscated payload plus key/HWID metadata. Submitted source code is not sold or shared.</p></div>
+      <div class="trust-card"><h3 data-i18n="trustVerifyT">Check it yourself</h3><p data-i18n="trustVerifyD">Load the sample, obfuscate it, and inspect the output: the Luau file contains no plaintext source and cannot be decrypted on its own — it fetches a key share from our server when it runs, sending only environment signals. Your own code's behavior is otherwise unchanged; we add no tracking calls beyond that key-share request.</p></div>
+      <div class="trust-card"><h3 data-i18n="trustAliasT">Hiding your email is welcome — throwaway inboxes are not</h3><p data-i18n="trustAliasD">You may register with a privacy alias that forwards to your real inbox: Apple Hide My Email, DuckDuckGo Email Protection (@duck.com), or Firefox Relay (@mozmail.com). Disposable inboxes that anyone can open without an account are rejected, because free accounts still need to stay fair and abuse-resistant. A normal mailbox works as usual.</p></div>
+    </div>
+    <p class="warn" data-i18n="trustLegacyNote">One honest exception: loader scripts created before the source-free model may still have source stored. On their next delivery they are automatically regenerated with the current engine and the stored source is then removed, unless source storage is on for that script. New scripts store source only if you opt in.</p>
+  </section>
+
+
+  <section class="panel" id="how">
+    <div class="panel-head p-head"><span class="idx" aria-hidden="true">◆</span><h2 data-i18n="howTitle">How DT // FUSCATOR protects your code</h2></div>
+    <p class="muted" data-i18n="howIntro">Your source is compiled — not just renamed. In the Maximum preset it becomes bytecode for a custom virtual machine, wrapped in encryption and runtime checks. For Luau, part of the decryption key stays on our server as a key share that the file fetches at runtime, so the file alone cannot be decrypted. Every build is randomized, so analyzing one output tells an attacker little about the next.</p>
+    <div class="pipe">
+      <div class="pipe-step"><span class="n">STEP 1</span><h3 data-i18n="pipe1T">Parse</h3><p data-i18n="pipe1D">Your Lua / Luau source is parsed into a syntax tree for your target dialect.</p></div>
+      <div class="pipe-step"><span class="n">STEP 2</span><h3 data-i18n="pipe2T">Transform</h3><p data-i18n="pipe2D">Control flow is scrambled, identifiers are stripped, and constants are turned into computations.</p></div>
+      <div class="pipe-step"><span class="n">STEP 3</span><h3 data-i18n="pipe3T">Virtualize</h3><p data-i18n="pipe3D">Code is compiled to custom VM bytecode with concealed, per-build randomized opcodes.</p></div>
+      <div class="pipe-step"><span class="n">STEP 4</span><h3 data-i18n="pipe4T">Encrypt</h3><p data-i18n="pipe4D">Strings, constants and the payload are encrypted and only decrypted lazily, at the moment of use.</p></div>
+      <div class="pipe-step"><span class="n">STEP 5</span><h3 data-i18n="pipe5T">Guard</h3><p data-i18n="pipe5D">AntiTamper checks the runtime environment; tampering corrupts decryption instead of bypassing it.</p></div>
+    </div>
+    <div class="pipe-layers" aria-hidden="true">
+      <span data-i18n="layerVm">Custom VM bytecode</span><span data-i18n="layerOpcode">Opcode concealment</span><span data-i18n="layerConst">Encrypted constants</span><span data-i18n="layerFlow">Control-flow scrambling</span><span data-i18n="layerAt">AntiTamper (Luau)</span><span data-i18n="layerPoly">Per-build randomization</span><span data-i18n="layerOffline">Server-assisted key share (Luau)</span>
+    </div>
+    <p class="muted tech-note" data-i18n="howNote">Luau one-off output contacts our server at runtime to fetch a key share (with fallback domains), sending only environment signals — never your source, which is processed in memory and is not stored. Loader scripts deliver the protected payload only after key verification. Non-Luau targets run as standalone offline files.</p>
+  </section>
+
+
+  <section class="panel" id="platforms">
+    <div class="panel-head p-head"><span class="idx" aria-hidden="true">◆</span><h2 data-i18n="platTitle">Supported platforms</h2></div>
+    <p class="muted" data-i18n="platIntro">Pick the dialect that matches your runtime. Derivative platforms that run the same dialect can use the same target.</p>
+    <div class="plat-grid">
+      <div class="plat"><div class="plat-top"><span class="plat-ico"><img src="/assets/platform/roblox.svg" alt="Roblox" width="26" height="26" loading="lazy"></span><span class="plat-ico"><img src="/assets/platform/luau.svg" alt="Luau" width="26" height="26" loading="lazy"></span><span class="via">LUAU</span></div><h3>Roblox (Luau)</h3><p data-i18n="platRoblox">Full protection: VM, AntiTamper, server-assisted key delivery, loader scripts, license keys and HWID binding.</p></div>
+      <div class="plat"><div class="plat-top"><span class="plat-ico"><img src="/assets/platform/fivem.svg" alt="FiveM" width="26" height="26" loading="lazy"></span><span class="via">CFXLUA</span></div><h3>FiveM (CfxLua)</h3><p data-i18n="platFivem">Standalone protected file for FiveM resources, using the fxLua target.</p></div>
+      <div class="plat"><div class="plat-top"><span class="plat-ico plat-badge redm" aria-hidden="true">R</span><span class="via">CFXLUA</span></div><h3>RedM (CfxLua)</h3><p data-i18n="platRedm">RedM shares the CfxLua runtime with FiveM, so the fxLua target applies. Platform-specific APIs are your code's responsibility.</p></div>
+      <div class="plat"><div class="plat-top"><span class="plat-ico plat-badge gmod" aria-hidden="true">g</span><span class="via">LUAJIT / 5.1</span></div><h3>Garry's Mod</h3><p data-i18n="platGmod">Garry's Mod runs a LuaJIT-based Lua 5.1 dialect; use the LuaJIT or Lua 5.1 target for standalone files.</p></div>
+      <div class="plat"><div class="plat-top"><span class="plat-ico"><img src="/assets/platform/lua.svg" alt="Lua" width="26" height="26" loading="lazy"></span><span class="via">LUA 5.1</span></div><h3 data-i18n="plat51T">Lua 5.1 runtimes</h3><p data-i18n="plat51">Standalone protected file for Lua 5.1 environments, including game addons built on 5.1.</p></div>
+      <div class="plat"><div class="plat-top"><span class="plat-ico"><img src="/assets/platform/lua.svg" alt="Lua" width="26" height="26" loading="lazy"></span><span class="via">LUA 5.4</span></div><h3 data-i18n="plat54T">Lua 5.4 runtimes</h3><p data-i18n="plat54">Standalone protected file for modern Lua 5.4 interpreters and embedded runtimes.</p></div>
+    </div>
+    <p class="muted tech-note" data-i18n="platNote">AntiTamper, server-assisted key delivery and the loader/key system are Luau (Roblox) features. Other targets ship as standalone offline files with VM protection in the Maximum preset.</p>
+  </section>
+
+
+  <section class="panel" id="pricing">
+    <div class="panel-head p-head"><span class="idx" aria-hidden="true">◆</span><h2 data-i18n="priceTitle">Pricing</h2></div>
+    <div class="price-wrap">
+      <div class="price-card">
+        <span class="plan">FREE</span>
+        <div class="amount">$0</div>
+        <div class="per" data-i18n="pricePer">/ month — free forever, no card required</div>
+        <ul>
+          <li data-i18n="price1">All platforms — Luau, FiveM / RedM (CfxLua), Garry's Mod (LuaJIT), Lua 5.1 and Lua 5.4</li>
+          <li data-i18n="price2">No daily cap — up to 20 obfuscations per 10 minutes, every day</li>
+          <li data-i18n="price3">Up to 5MB of source code per obfuscation</li>
+          <li data-i18n="price4">Maximum VM protection and Performance preset</li>
+          <li data-i18n="price5">AntiTamper for Luau, with an on/off switch</li>
+          <li data-i18n="price6">Loader scripts with license keys and HWID binding</li>
+          <li data-i18n="price7">API access — up to 60 obfuscations per 10 minutes per API key</li>
+          <li data-i18n="price8">Discord bot obfuscation</li>
+          <li data-i18n="price9">No queue tiers — every account is processed the same way</li>
+          <li data-i18n="price10">Server-assisted key delivery for Luau — the file alone cannot be decrypted</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="priceWhyT">Why is it free?</h3>
+        <p class="muted" data-i18n="priceWhy">Almost every major obfuscator today is paid, with limits — I want to overturn that assumption. The biggest reason I built this is that PolSec, once the pinnacle of free obfuscators, went paid. I want everyone to be able to use it for free; that belief is the whole reason. There is no paid tier: the plan above is the whole product. A free account (Discord or Email) is required so rate limits and key management can work fairly. — SK</p>
+        <h3 data-i18n="priceFairT">Fair-use limits, stated plainly</h3>
+        <p class="muted" data-i18n="priceFair">To keep the service fast for everyone, obfuscation is limited to 20 runs per 10 minutes per account (60 per 10 minutes per API key) and 5MB of source per run. There is no daily or monthly cap beyond that.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="about-panel block" id="about">
+    <div class="sec-head"><span class="idx" aria-hidden="true">05</span><h2>About</h2><span class="rule" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span></div>
+    <div class="about-grid">
+      <section class="panel about-card">
+    <h2 data-i18n="seoTargetsTitle">Supported targets</h2>
+    <ul class="about-list">
+      <li data-i18n="targetLuau">Luau (LuaU) for Roblox — full protection: VM, AntiTamper, server-assisted key delivery, loader scripts and license keys</li>
+      <li data-i18n="targetLua54">Lua 5.4 — standalone protected file</li>
+      <li data-i18n="targetLua51">Lua 5.1 — standalone protected file</li>
+      <li data-i18n="targetLuajit">LuaJIT — standalone protected file</li>
+      <li data-i18n="targetFivem">FiveM (fxLua) — standalone protected file for FiveM resources</li>
+    </ul>
+      </section>
+      <section class="panel about-card">
+    <h2 data-i18n="seoFeaturesTitle">Features</h2>
+    <ul class="about-list">
+      <li data-i18n="featureVm">VM protection (Maximum preset) — your code is compiled to a custom bytecode with concealed opcodes and run on a virtual machine; the Performance preset has no VM</li>
+      <li data-i18n="featureStrings">String/constant encryption with lazy decryption (anti constant-dump) and control-flow scrambling (anti control-flow analysis); in Luau output, key-share connection endpoints are not left as readable plaintext</li>
+      <li data-i18n="featureAntiTamper">AntiTamper for Luau (100KB+, 53 checks) — anti-hook, environment-fidelity and integrity checks, on by default in both presets and can be turned off; not included for non-Luau targets</li>
+      <li data-i18n="featureLoader">Loader scripts with license keys and HWID binding (Luau); Luau one-off output fetches a key share from our server at runtime, so the file alone cannot be decrypted</li>
+    </ul>
+      </section>
+    </div>
+    <section class="panel tech" id="protection">
+    <div class="panel-head p-head"><h2 data-i18n="techTitle">Protection technology</h2></div>
+    <div class="about-grid tech-grid">
+      <section class="about-card tech-card">
+        <h2 data-i18n="techVmTitle">VM virtualization (Maximum preset)</h2>
+        <ul class="about-list">
+          <li data-i18n="techVm1">Register-based VM: your code is compiled to a custom bytecode with concealed, per-build randomized opcodes (opcode concealment) instead of shipping readable Lua.</li>
+          <li data-i18n="techVm2">Anti constant-dump: strings and constants are encrypted and decrypted lazily, only at the moment of use — there is no plaintext constant table to dump.</li>
+          <li data-i18n="techVm3">Anti control-flow and static analysis: control-flow scrambling, instruction fusion and opaque predicates break up static CFG recovery, and readable names, strings and connection endpoints are not left in plaintext in the output.</li>
+          <li data-i18n="techVm4">Integrity binding: tamper-check results are mixed into the constant decryption keys, so patching a check corrupts decryption instead of bypassing it.</li>
+          <li data-i18n="techVm5">Segmented payload: bytecode is split per function into separately encrypted, range-coded segments with instruction and operand streams interleaved in per-build order, and each function is only decrypted and decoded when it first runs — the whole program never sits decoded in memory at once.</li>
+        </ul>
+        <p class="muted tech-note" data-i18n="techVmNote">VM virtualization applies to the Maximum preset on every target. The Performance preset has no VM and relies on string encryption, control-flow scrambling and renaming, so it is weaker.</p>
+      </section>
+      <section class="about-card tech-card">
+        <h2 data-i18n="techAtTitle">AntiTamper (Luau, 100KB+, 53 checks)</h2>
+        <ul class="about-list">
+          <li data-i18n="techAt1">Anti-Hook: native-function identity and shape checks detect hooked or replaced core functions (loadstring/load, string, bit32, table, HttpGet and more).</li>
+          <li data-i18n="techAt2">Environment-fidelity checks: datatype constructors, Enum/BrickColor semantics, instance defaults and signal behavior are verified against genuine Roblox/executor behavior to catch emulated analysis environments.</li>
+          <li data-i18n="techAt3">Integrity and attestation: check results feed an attestation mask; on the server side, that result gates delivery of the key share for Luau one-off files and loaders.</li>
+          <li data-i18n="techAt4">Anti Http Spy and sandbox screens: tracing of HTTP traffic and common analysis-environment fingerprints are detected.</li>
+        </ul>
+        <p class="muted tech-note" data-i18n="techAtNote">AntiTamper is on by default for Luau output in both presets and can be turned off in the tool options. Non-Luau targets (Lua 5.4 / 5.1 / LuaJIT / FiveM) do not include AntiTamper.</p>
+      </section>
+    </div>
+    <p class="muted tech-note" data-i18n="techEngineNote">The obfuscation engine — lexer, parser, AST transforms and the register VM — is developed in-house for DT // FUSCATOR and is not based on an existing open-source obfuscator. (The web service itself runs on standard open-source infrastructure such as Node.js.)</p>
+    </section>
+    <section class="panel bench" id="benchmark">
+    <div class="panel-head p-head"><h2 data-i18n="benchTitle">Benchmark vs Luraph v15.2</h2></div>
+    <p class="muted bench-note"><span data-i18n="benchNote">In-house measurement by DT // FUSCATOR (self-measured, not a third-party audit). Scores are out of 100. This compares standalone files: the DT figure is the offline output, while the default product uses online key delivery — with no key material inside the file, its real-world static resistance should be higher, but this method cannot put a number on that.</span> <span>2026-12-25</span></p>
+    <table class="bench-table">
+      <thead><tr><th data-i18n="benchColMetric">Metric</th><th data-i18n="benchColDt">DT//FUSCATOR (Maximum + AntiTamper, offline standalone)</th><th data-i18n="benchColLuraph">Luraph v15.2 (median of 3 public samples, range in parentheses)</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="benchStaticScore">Static score (STATIC)</td><td><span class="bench-num">63.1/100</span><span class="bench-bar"><i style="width:63.1%"></i></span></td><td><span class="bench-num">36.6/100</span><span class="bench-bar alt"><i style="width:36.6%"></i></span> <span class="muted">(35.0–62.6)</span></td></tr>
+        <tr><td data-i18n="benchDynamic">Dynamic score (DYNAMIC)</td><td><span class="bench-num">31.6/100</span><span class="bench-bar"><i style="width:31.6%"></i></span></td><td><span class="bench-num">15.8/100</span><span class="bench-bar alt"><i style="width:15.8%"></i></span> <span class="muted">(15.8–29.3)</span></td></tr>
+        <tr class="bench-total"><td data-i18n="benchOverall">Overall (OVERALL)</td><td><span class="bench-num">47.4/100</span><span class="bench-bar"><i style="width:47.4%"></i></span></td><td><span class="bench-num">26.2/100</span><span class="bench-bar alt"><i style="width:26.2%"></i></span> <span class="muted">(25.4–46.0)</span></td></tr>
+        <tr><td data-i18n="benchCoverage">Coverage (share of items measured)</td><td><span class="bench-num">78.3%</span></td><td><span class="bench-num">78.3%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted bench-note" data-i18n="benchNote2">The dynamic score comes from partial execution in a sandbox; neither side's payload actually ran there, so it is a partial comparison, not resistance in a real executor. The Luraph figures are the median and range of three public samples whose original input and settings are unknown, so the inputs were not identical; the strongest sample scores close to DT, and the median alone would overstate the gap. We publish the numbers as measured, including where the gap is small.</p>
+    </section>
+    <section class="panel privacy" id="privacy">
+    <div class="panel-head p-head"><h2 data-i18n="privacyTitle">Privacy policy</h2></div>
+    <div class="privacy-body">
+      <p data-i18n="privacy1">One-off obfuscation is processed in memory on the server. Your source code is not stored on disk or in a database. What is stored is limited to key-verification data, the minimum data needed to derive key shares (the key itself is derived from a server secret and is not stored), the runtime environment signals a Luau file sends when fetching its key share (file ID, token, HWID, Roblox user ID/name, JobId and PlaceId), and aggregate usage counts. Obfuscated output may remain briefly in a server memory cache; it is not persisted.</p>
+      <p data-i18n="privacy2">Luau one-off output is server-assisted by default: at runtime it contacts our server to fetch key shares in segments, in order, trying fallback domains if obfuscator.jp is unreachable, so the file alone cannot be decrypted. If no domain can be reached (offline, or HttpGet unavailable), it cannot run. If you select offline output it runs with no network connection, but all key material is inside the file, so decode resistance is lower. What is sent at runtime is only environment signals (file ID, token, HWID, Roblox user ID/name, JobId and PlaceId) — never your source code, which is neither sent at runtime nor stored. Non-Luau targets produce standalone offline files that do not contact this server.</p>
+      <p data-i18n="privacy3">Loader scripts store only the obfuscated payload by default. The source is kept only if you turn on source storage for that script (opt-in, for automatic updates and editing without re-entering); turning it off deletes the stored source immediately. One-off obfuscation never stores your source.</p>
+      <p data-i18n="privacy4">We do not sell or share submitted code. If any statement here ever stops matching the implementation, this page will be corrected rather than the wording stretched.</p>
+    </div>
+    </section>
+    <section class="panel faq">
+    <div class="panel-head p-head"><h2 data-i18n="seoFaqTitle">FAQ</h2></div>
+    <div class="faq">
+      <details><summary><span class="q">Q1</span><span data-i18n="faq1Q">Is DT // FUSCATOR free?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq1A">Yes. A free account is required (Discord or Email; Google and Apple when enabled). Accounts can obfuscate 20 times per 10 minutes with no daily cap, and unlock loader scripts and license keys.</p></details>
+      <details><summary><span class="q">Q2</span><span data-i18n="faq2Q">Which Lua versions are supported?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq2A">Luau (LuaU) for Roblox, Lua 5.4, Lua 5.1, LuaJIT, and FiveM (fxLua). Luau gets the full feature set and its output connects to our server at runtime to fetch a key share; the other targets produce standalone offline protected files.</p></details>
+      <details><summary><span class="q">Q3</span><span data-i18n="faq3Q">Does it include AntiTamper?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq3A">AntiTamper is included in Luau (Roblox) output in both presets (Maximum and Performance), on by default, and can be turned off in the tool options. The other targets do not include AntiTamper or the loader/key system, because those are built for the Roblox environment. VM virtualization is Maximum-only; Performance has no VM.</p></details>
+      <details><summary><span class="q">Q4</span><span data-i18n="faq4Q">Is my source code stored on the server?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq4A">One-off obfuscation is processed in memory and your source is not stored. At runtime, a Luau file sends only environment signals (file ID, token, HWID, Roblox user ID/name, JobId and PlaceId) to fetch its key share — never your source. Loaders store only the obfuscated payload by default; source is kept only for scripts where you opted in to source storage, and turning it off deletes it immediately.</p></details>
+      <details><summary><span class="q">Q5</span><span data-i18n="faq5Q">If it is free, are you taking my source code?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq5A">One-off obfuscation is processed in memory and your source is not stored; at runtime a Luau file sends only environment signals to fetch its key share, never your source. Loaders store only the obfuscated payload by default; source is kept only for scripts where you opted in to source storage, and turning it off deletes it immediately.</p></details>
+      <details><summary><span class="q">Q6</span><span data-i18n="faq6Q">Can I try it before trusting it with real code?</span><span class="chev" aria-hidden="true">▾</span></summary><p class="a" data-i18n="faq6A">Yes. Use the sample code button at the top, obfuscate the sample, and inspect the output first. As Luau output it fetches a key share from our server when it runs, but your source is never sent at runtime or stored.</p></details>
+    </div>
+    </section>
+    <p class="muted formerly" data-i18n="formerlyLine">DT // FUSCATOR (formerly SK Obfuscator / JP Obfuscator, also written DT//FUSCATOR) is a free Lua obfuscator from Japan for Luau, Lua 5.4, Lua 5.1, LuaJIT and FiveM.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="fin">
+    <span class="fbrand">DT // FUSCATOR</span>
+    <p data-i18n="footer">DT // FUSCATOR — one-off obfuscation does not store your source; Luau output fetches a key share from our server at runtime. Loaders store obfuscated payloads; source only with opt-in. Redeem keys and get loaders from the Discord panel.</p>
+  </div>
+</footer>
+
+  </div>
+</div>
+<script src="/i18n.js?v=24"></script>
+<script src="/app.js?v=26"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+print("huge", math.huge > 1e308, -math.huge < -1e308)
+print("max", string.format("%.17g", 9007199254740991))
+print("float", string.format("%.17g", 0.1 + 0.2))
+print("pi", string.format("%.15f", math.pi))
+print("big", 123456789 * 987654321 % 1000000007)
+print("neg", -42 % 5, 42 % -5, 7.5 % 2)
+print("pow", 2^53, 2^-10, 10^0.5)
+print("bit", bit32.band(0xFF00, 0x0FF0), bit32.bor(1, 2), bit32.bxor(0xAAAA, 0xFFFF), bit32.lshift(1, 20), bit32.rshift(-1, 28))
+print("floor", math.floor(-3.5), math.ceil(-3.5), math.abs(-7))
+print("fmt", string.format("%e", 123456.789), string.format("%g", 0.00001234))
+print("int div semantics", 7 / 2, -7 / 2)
+print("tostring", tostring(1e15), tostring(0.5), tostring(-0.0))
+local acc = 0
+for i = 1, 1000 do acc = acc + (i * 2654435761 % 100000) end
+print("acc", acc)

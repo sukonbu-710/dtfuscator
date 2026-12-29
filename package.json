@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "express": "^5.2.1"
+  },
+  "description": "DT // FUSCATOR — サーバーサイドLua/Luau難読化サービス（一回きり難読化はゲスト利用可のサイト + Discord Bot + ローダー）",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "sk-obfuscator",
+  "private": true,
+  "scripts": {
+    "bot": "node bot/bot.js",
+    "merged": "node start.js",
+    "register": "node bot/register-commands.js",
+    "start": "node server.js"
+  },
+  "type": "module",
+  "version": "2.0.0"
+}

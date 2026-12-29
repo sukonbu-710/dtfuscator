@@ -1,0 +1,14 @@
+local roblox = require("@lune/roblox")
+Enum = roblox.Enum
+UDim = roblox.UDim
+UDim2 = roblox.UDim2
+Vector2 = roblox.Vector2
+Vector3 = roblox.Vector3
+CFrame = roblox.CFrame
+Color3 = roblox.Color3
+BrickColor = roblox.BrickColor
+Instance = roblox.Instance
+DateTime = roblox.DateTime
+TweenInfo = roblox.TweenInfo
+Path2DControlPoint = roblox.Path2DControlPoint
+Random = roblox.Random
